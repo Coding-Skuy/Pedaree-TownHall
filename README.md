@@ -4,7 +4,13 @@
 > Pilih jalan Anda untuk memahami ekosistem ChefGenie.
 >
 > **Tautan ke visi:** Pedaree adalah dapur visi ChefGenie — FEFO + 13 satuan
-> baku menekan stockout dan waste. Lihat [VISI-MISI](../../VISI-MISI.md).
+> baku menekan stockout dan waste. Lihat [VISI-MISI](https://github.com/Coding-Skuy/ChefGenie-TownHall/blob/main/VISI-MISI.md).
+
+## Core Bisnis
+
+**Smart Pantry.** Pedaree mengelola stok dapur, baik dapur rumah tangga maupun dapur resto dan usaha makanan.
+
+Penjelasan lengkap: [BRD 00 v1.0.1](./platform/versions/v1.0.1/BRD/00-ikhtisar.md) (draft).
 
 ---
 
@@ -14,12 +20,14 @@
 
 Jelajahi alur bisnis dan operasional divisi:
 
-- [Agregasi & Segmen Awal](./agregasi/) — Tahap awal dari alur utama
+- [Inventori](./inventori/)
+- [Notifikasi](./notifikasi/)
 - [Produk & Alur](./produk/) — Spesifikasi produk dan user flows
-- [Keuangan & Model](./keuangan/) — Model bisnis dan struktur biaya
 - [Metrik & KPI](./metrik/) — Ukuran kesuksesan dan target
 
-### Platform ~ Dokumentasi Formal Versi v1.0.0
+### Platform ~ Dokumentasi Formal
+
+Versi koreksi terbaru: [v1.0.1](./platform/versions/v1.0.1/README.md) (draft). Versi beku: v1.0.0, di bawah ini.
 
 Akses dokumentasi tersertifikasi dan versi:
 
@@ -46,7 +54,7 @@ Pantau rencana dan milestone terkini:
 
 ---
 
-**Versi:** v1.0.0 | **Status:** Disetujui | **Terakhir diupdate:** 2026-10-04
+**Versi:** v1.0.0 | **Status:** Disetujui | **Koreksi:** v1.0.1 (draft) | **Terakhir diupdate:** 2026-12-23
 
 
 ## Jalur Segmen Operasional

@@ -1,5 +1,7 @@
 # 20 — Kontrak API KMP Mobile (Varian 1)
 
+> **Perhatian:** sebagian isi dokumen ini sudah digantikan (server, URL, masa token, jenis sinyal, pemilik modul). Lihat [FSD 30 v1.0.1](../platform/versions/v1.0.1/FSD/30-kontrak.md).
+
 Status: disetujui Varian 1. Bahasa: Indonesia.
 
 Klien: aplikasi KMP + Compose Multiplatform + Navigation3 (lihat `platform/40-mobile-KMP.md`).

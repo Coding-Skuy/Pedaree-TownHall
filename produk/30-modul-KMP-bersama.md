@@ -1,5 +1,7 @@
 # 30 — Modul KMP Bersama pantry-resep (Varian 1)
 
+> **Perhatian:** sebagian isi dokumen ini sudah digantikan (server, URL, masa token, jenis sinyal, pemilik modul). Lihat [FSD 30 v1.0.1](../platform/versions/v1.0.1/FSD/30-kontrak.md).
+
 Status: disetujui Varian 1. Bahasa: Indonesia.
 
 ## 1. Tujuan

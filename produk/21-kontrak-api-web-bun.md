@@ -1,5 +1,7 @@
 # 21 — Kontrak API Web Bun (Varian 1)
 
+> **Perhatian:** sebagian isi dokumen ini sudah digantikan (server, URL, masa token, jenis sinyal, pemilik modul). Lihat [FSD 30 v1.0.1](../platform/versions/v1.0.1/FSD/30-kontrak.md).
+
 Status: disetujui Varian 1. Bahasa: Indonesia.
 
 Klien: web pendamping Bun 1.4.4 + Svelte 5.28 + SvelteKit 2.22 + TS 5.9.2
