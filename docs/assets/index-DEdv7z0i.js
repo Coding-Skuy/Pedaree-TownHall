@@ -21,23 +21,487 @@ Selengkapnya: ${e.url}
 
 #ChefGenie`:`${n}
 
-${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Pakai dulu yang lebih cepat kedaluwarsa`,ringkas:`Kebiasaan kecil menata rak bisa mencegah bahan terlupa di belakang. Tidak perlu aplikasi untuk memulainya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`pakai-dulu-yang-lebih-cepat-kedaluwarsa`,situs:`pedaree`,menit:1,html:`<p>Pulang belanja, kita sering menaruh barang baru di depan. Barang lama terdorong ke belakang, tidak terlihat, lalu baru ditemukan setelah lewat tanggalnya.</p>
-<p>Di gudang makanan, ada aturan sederhana untuk mencegahnya: yang lebih dulu kedaluwarsa, lebih dulu dipakai. Dalam bahasa Inggris disebut <em>first expired, first out</em>, atau FEFO.</p>
-<h2>Bukan yang lebih dulu dibeli</h2>
-<p>Dua hal ini sering tertukar. Susu yang dibeli kemarin bisa saja kedaluwarsa lebih cepat daripada susu yang dibeli minggu lalu. Jadi, yang dilihat adalah tanggal kedaluwarsanya, bukan tanggal belanjanya.</p>
-<h2>Mencobanya di rumah</h2>
-<ul>
-<li>Taruh barang yang tanggalnya paling dekat di bagian depan.</li>
-<li>Sediakan satu wadah khusus untuk bahan yang harus habis minggu ini.</li>
-<li>Tulis tanggal buka pada kemasan yang sudah dibuka.</li>
-<li>Lihat isi rak sebelum menulis daftar belanja.</li>
-</ul>
+${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Pakai dulu yang lebih cepat kedaluwarsa`,ringkas:`Cara menata rak, kulkas, dan freezer supaya bahan lama tidak terlupa. Bisa dimulai tanpa aplikasi.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`pakai-dulu-yang-lebih-cepat-kedaluwarsa`,situs:`pedaree`,menit:5,html:`<p>Pulang belanja, kita sering menaruh barang baru di depan. Barang lama terdorong ke belakang, tidak terlihat, lalu baru ditemukan setelah lewat tanggalnya.</p>
+<p>Di gudang makanan, ada aturan sederhana untuk mencegahnya: yang lebih dulu kedaluwarsa, lebih dulu dipakai. Dalam bahasa Inggris disebut <em>first expired, first out</em>, atau FEFO. Aturan ini bisa dipakai di dapur sekecil apa pun.</p>
+<h2>Tanggal belanja bisa menipu</h2>
+<p>Banyak orang sudah terbiasa memakai barang yang dibeli lebih dulu. Kebiasaan itu baik, tetapi kadang meleset.</p>
+<p>Misalnya Anda punya dua kotak susu. Kotak pertama dibeli minggu lalu, tanggal kedaluwarsanya 20 Maret. Kotak kedua dibeli kemarin karena sedang promo, tanggalnya 12 Maret. Kalau berpatokan pada hari belanja, kotak pertama yang dibuka. Kotak kedua menunggu, lalu bisa lewat tanggal tanpa sempat diminum.</p>
+<p>Dengan melihat tanggal kedaluwarsa, urutannya berubah. Kotak kedua dipakai dulu, walaupun baru datang kemarin.</p>
+<p>Barang promo memang perlu dilihat lebih teliti. Harganya kadang diturunkan karena tanggalnya sudah dekat. Membelinya boleh saja, asalkan Anda tahu kapan akan memakainya.</p>
+<h2>Menata ulang satu rak</h2>
+<p>Pilih satu rak yang paling sering membuat Anda membeli barang dobel. Biasanya rak bumbu atau rak mi dan tepung. Setelah itu, ikuti urutan ini.</p>
+<ol>
+<li><strong>Keluarkan semua isinya.</strong> Barang yang tersembunyi baru terlihat kalau raknya kosong.</li>
+<li><strong>Pisahkan yang sudah lewat tanggal.</strong> Jangan dikembalikan ke rak dengan alasan sayang.</li>
+<li><strong>Cari tanggal di setiap kemasan.</strong> Kalau tulisannya kecil, salin dengan spidol di bagian depan.</li>
+<li><strong>Susun dari depan ke belakang.</strong> Tanggal paling dekat berada di depan.</li>
+<li><strong>Satukan barang yang sejenis.</strong> Dua bungkus tepung di dua tempat berbeda mudah dikira satu bungkus.</li>
+</ol>
+<p>Untuk rak yang dalam, coba susun menurut lajur. Satu lajur untuk satu jenis barang, dari yang harus dipakai sampai yang masih lama. Anda cukup mengambil yang paling depan.</p>
 <blockquote>
 <p>Bahan yang tidak terlihat mudah sekali terlupa.</p>
 </blockquote>
-<p>Mulailah dari satu rak dulu. Kalau semua dirapikan sekaligus, biasanya hanya bertahan beberapa hari.</p>
-<h2>Bagian yang masih sulit</h2>
-<p>Menata rak itu mudah. Yang melelahkan adalah mencatat isi dapur setiap hari. Ini tantangan terbesar yang sedang kami pikirkan di Pedaree: bagaimana mencatat stok tanpa menambah pekerjaan rumah.</p>
-<p>Pedaree dirancang untuk mengingatkan sebelum bahan habis atau kedaluwarsa. Tahap awalnya untuk dapur rumah tangga, sedangkan dapur resto menyusul. Pedaree belum dibuka untuk umum.</p>
-<p>Apakah Anda pernah mencatat isi dapur? Apa yang membuatnya berhenti?</p>
+<h2>Saat barang baru datang</h2>
+<p>Susunan rapi biasanya rusak pada hari belanja. Badan sudah lelah, kantong belanja berat, dan semua ingin cepat masuk lemari.</p>
+<p>Karena itu, buat satu kebiasaan saja: barang baru masuk lewat belakang. Geser yang lama ke depan, lalu taruh yang baru di belakangnya. Periksa tanggal hanya untuk barang yang jenisnya sudah ada di rak. Barang yang cuma satu tidak perlu dibandingkan dengan apa pun.</p>
+<p>Kalau raknya terlalu sempit untuk digeser, pakai baki atau kotak bekas. Tarik kotaknya, isi dari belakang, lalu dorong kembali.</p>
+<h2>Kemasan yang sudah dibuka punya jam sendiri</h2>
+<p>Tanggal di kemasan umumnya berlaku untuk kemasan yang masih tertutup dan disimpan sesuai petunjuk. Setelah dibuka, isinya bertemu udara, sendok, dan tangan. Kecap, saus, susu, atau santan kotak tidak bisa lagi dinilai dari tanggal cetaknya saja.</p>
+<p>Tulis tanggal buka di kemasan. Cukup &quot;buka 5/3&quot; dengan spidol atau selotip kertas. Lalu baca labelnya, karena sebagian produk mencantumkan berapa lama isinya sebaiknya dihabiskan setelah dibuka. Ikuti petunjuk itu.</p>
+<p>Untuk urutan pakai, kemasan yang sudah dibuka biasanya didahulukan daripada kemasan sejenis yang masih rapat. Usahakan hanya ada satu kemasan terbuka untuk setiap jenis barang.</p>
+<h2>Bahan segar tidak punya tanggal cetak</h2>
+<p>Bayam, tomat, dan ikan dari pasar datang tanpa label. Di sini Anda memakai perkiraan dan mata.</p>
+<p>Urutan kasarnya begini. Ikan, daging, dan ayam segar direncanakan paling awal. Kalau tidak dimasak hari itu, segera simpan dingin atau bekukan. Setelah itu sayuran daun, taoge, dan santan. Tomat dan terong biasanya masih bisa menunggu sedikit. Wortel, kentang, dan bawang bisa berada di akhir.</p>
+<p>Satu tempat khusus akan sangat membantu. Sediakan wadah di bagian kulkas yang paling mudah terlihat, lalu isi dengan bahan yang harus habis minggu ini: setengah kol, sisa keju, dua butir tomat yang mulai lunak. Sebelum memasak, lihat wadah itu dulu.</p>
+<p>Daging, ayam, dan ikan mentah jangan dicampur di wadah tersebut. Simpan dalam tempat tertutup dan terpisah supaya airnya tidak menetes ke bahan lain.</p>
+<h2>Freezer juga perlu giliran</h2>
+<p>Freezer sering dianggap tempat menunda tanpa batas. Akibatnya, plastik berisi sesuatu yang membeku bertumpuk, dan tidak ada yang ingat isinya.</p>
+<p>Beri dua keterangan pada setiap bungkus: nama isi dan tanggal masuk. Bagi menjadi porsi sekali masak supaya Anda tidak perlu mencairkan semuanya. Yang lebih lama masuk ditaruh di atas atau di depan.</p>
+<h2>Kapan aturan ini tidak berlaku</h2>
+<p>Ada beberapa keadaan yang mengalahkan urutan tanggal.</p>
+<ul>
+<li><strong>Kemasannya rusak.</strong> Kaleng menggembung, bocor, atau kemasan yang segelnya terbuka jangan dipakai walaupun tanggalnya masih jauh.</li>
+<li><strong>Penyimpanannya salah.</strong> Produk dingin yang lama tertinggal di suhu ruang tidak kembali aman hanya karena dimasukkan lagi ke kulkas.</li>
+<li><strong>Tandanya sudah buruk.</strong> Jamur, lendir, atau bau yang tidak biasa berarti berhenti, berapa pun tanggalnya.</li>
+<li><strong>Tanggalnya sudah lewat.</strong> Aturan mendahulukan yang dekat tanggalnya berlaku untuk barang yang belum lewat. Setelah lewat, jangan dipaksakan masuk masakan.</li>
+</ul>
+<p>Penampilan yang baik juga belum menjamin aman. Makanan yang tercemar tidak selalu berbau atau berubah warna.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<p>Kesalahan pertama adalah merapikan seluruh dapur dalam satu hari. Hasilnya bagus difoto, lalu berantakan lagi karena terlalu banyak yang harus dijaga. Satu rak yang bertahan sebulan lebih berguna.</p>
+<p>Kesalahan kedua adalah memindahkan isi ke stoples cantik, lalu membuang bungkusnya. Tanggalnya ikut hilang. Gunting bagian yang memuat tanggal dan tempelkan di stoples. Habiskan dulu isi lama sebelum menuang yang baru.</p>
+<p>Kesalahan ketiga adalah hanya satu orang yang tahu aturannya. Beri tahu anggota keluarga lain dengan kalimat pendek: ambil dari depan, taruh dari belakang.</p>
+<h2>Yang sedang kami siapkan</h2>
+<p>Pedaree dirancang untuk mencatat apa yang ada di dapur dan menyarankan bahan yang paling cepat kedaluwarsa agar dipakai lebih dulu. Ada juga pengingat sebelum bahan habis atau kedaluwarsa. Tahap awalnya untuk dapur rumah tangga, sedangkan dapur resto menyusul. Pedaree belum dibuka untuk umum.</p>
+<p>Sambil menunggu, spidol dan satu rak sudah cukup. Malam ini, coba tarik barang yang paling belakang dan baca tanggalnya.</p>
+`},{judul:`Membaca tanggal di kemasan: kedaluwarsa atau produksi?`,ringkas:`Kemasan bisa memuat beberapa tanggal dan kode. Kenali artinya sebelum menyimpan, memakai, atau membuang.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`2`,draf:!1,id:`arti-tanggal-di-kemasan-makanan`,situs:`pedaree`,menit:5,html:`<p>Anda membalik sebungkus biskuit dan menemukan deretan angka: 140326, lalu huruf dan angka lain di bawahnya. Itu tanggal dibuat, tanggal terakhir dipakai, atau kode pabrik?</p>
+<p>Salah membaca bisa berakibat dua hal. Makanan yang masih layak dibuang, atau makanan yang sudah lewat waktunya malah disajikan. Tulisan ini menjawab pertanyaan yang paling sering muncul saat orang memegang kemasan.</p>
+<h2>Apa arti &quot;baik digunakan sebelum&quot;?</h2>
+<p>Tulisan ini memberi tahu batas waktu yang ditetapkan produsen untuk produknya. Selama kemasannya utuh dan disimpan sesuai petunjuk, mutu produk diharapkan masih terjaga sampai tanggal tersebut.</p>
+<p>Di kemasan Indonesia, tulisan inilah yang umumnya mendampingi tanggal kedaluwarsa. Kadang yang tertulis hanya &quot;kedaluwarsa&quot;, &quot;exp&quot;, atau &quot;best before&quot;. Kadang juga ada petunjuk seperti &quot;lihat di tutup botol&quot;, karena tanggalnya dicetak di tempat lain.</p>
+<p>Untuk keputusan sehari-hari di rumah, perlakukan semuanya sebagai batas pakai. Jangan menganggap tulisan &quot;baik digunakan sebelum&quot; sebagai izin untuk memakai produk setelah tanggalnya.</p>
+<h2>Lalu, apa itu tanggal produksi?</h2>
+<p>Tanggal produksi menunjukkan kapan barang dibuat atau dikemas. Singkatannya sering ditulis &quot;prod&quot; atau &quot;MFG&quot;, dari kata <em>manufactured</em>.</p>
+<p>Tanggal ini pasti lebih awal daripada tanggal kedaluwarsa. Kalau ada dua tanggal tanpa keterangan yang jelas, yang lebih awal kemungkinan besar tanggal produksi. Namun jangan menebak kalau hanya ada satu tanggal. Cari keterangannya di sisi lain kemasan.</p>
+<p>Ada pula kode produksi. Bentuknya campuran huruf dan angka, dan berguna bagi produsen untuk melacak kelompok barang yang dibuat bersamaan. Kode ini penting ketika Anda mengajukan keluhan atau ketika ada penarikan produk. Karena itu, foto kodenya sebelum kemasan dibuang bila Anda menemukan masalah.</p>
+<table>
+<thead>
+<tr>
+<th>Yang tertulis</th>
+<th>Artinya</th>
+<th>Gunanya bagi Anda</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Baik digunakan sebelum, kedaluwarsa, exp</td>
+<td>Batas waktu dari produsen</td>
+<td>Menentukan urutan pakai</td>
+</tr>
+<tr>
+<td>Prod, MFG</td>
+<td>Waktu dibuat atau dikemas</td>
+<td>Mengetahui umur barang</td>
+</tr>
+<tr>
+<td>Kode produksi, batch</td>
+<td>Kelompok pembuatan</td>
+<td>Bukti saat ada keluhan</td>
+</tr>
+</tbody></table>
+<h2>Mengapa ada yang hanya menulis bulan dan tahun?</h2>
+<p>Sebagian produk yang tahan lama mencantumkan bulan dan tahun saja, misalnya &quot;MAR 2027&quot;. Kalau bulan itu sudah dekat, dahulukan produknya. Cara yang paling hati-hati adalah menghabiskannya sebelum bulan tersebut tiba.</p>
+<p>Untuk angka tanpa pemisah seperti 140326, urutan yang lazim di sini adalah tanggal, bulan, tahun. Jadi dibaca 14 Maret 2026. Produk impor bisa memakai urutan lain. Angka 030426 dapat berarti 3 April atau 4 Maret. Kalau ragu, pakai kemungkinan yang lebih awal atau tanyakan kepada penjual.</p>
+<h2>Mana soal mutu, mana soal keamanan?</h2>
+<p>Keduanya berhubungan, tetapi tidak sama.</p>
+<p><strong>Mutu</strong> menyangkut rasa, bau, warna, dan kerenyahan. Biskuit yang melempem atau kopi yang aromanya hilang mengalami penurunan mutu. Mutu biasanya turun perlahan, dan sering bisa Anda rasakan.</p>
+<p><strong>Keamanan</strong> menyangkut hal yang dapat membuat orang sakit, misalnya kuman atau racun yang dihasilkannya. Bagian ini lebih sulit dinilai, karena makanan yang tercemar bisa saja terlihat, berbau, dan terasa biasa.</p>
+<blockquote>
+<p>Hidung bisa menilai mutu, tetapi tidak bisa menjamin keamanan.</p>
+</blockquote>
+<p>Satu tanggal di kemasan tidak menjelaskan yang mana dari keduanya akan lebih dulu bermasalah. Anda juga tidak tahu bagaimana barang itu disimpan sebelum sampai di rumah. Itu sebabnya kebiasaan mencicipi sedikit &quot;untuk memastikan&quot; bukan pemeriksaan yang baik.</p>
+<p>Berhati-hatilah terutama pada makanan yang harus didinginkan, seperti susu cair pasteurisasi, daging olahan, dan makanan siap santap. Orang tua, bayi, ibu hamil, dan orang yang daya tahan tubuhnya sedang lemah juga perlu perlindungan lebih. Untuk susu formula dan makanan bayi, jangan pernah menawar tanggalnya.</p>
+<h2>Kalau belum lewat tanggal, pasti aman?</h2>
+<p>Belum tentu. Tanggal itu punya syarat: kemasan utuh dan penyimpanan benar.</p>
+<p>Yogurt yang tertinggal di mobil selama siang yang panas tidak lagi mengikuti tanggal di tutupnya. Makanan kaleng yang menggembung atau bocor harus dibuang, sekalipun tanggalnya masih tahun depan. Jangan dibuka untuk dicicipi.</p>
+<p>Karena itu, tanggal selalu dibaca bersama petunjuk simpannya. &quot;Simpan di tempat sejuk dan kering&quot; berarti rak di atas kompor kurang cocok. &quot;Simpan dingin&quot; berarti produk itu sebaiknya diambil paling akhir saat belanja, lalu segera dimasukkan ke kulkas.</p>
+<h2>Setelah dibuka, tanggal mana yang dipakai?</h2>
+<p>Pakai petunjuk setelah dibuka, bila ada. Misalnya label sebuah minuman menulis &quot;habiskan dalam 3 hari setelah dibuka&quot;. Kalau Anda membukanya tanggal 1, hitungannya mulai dari hari itu. Tanggal cetak yang masih dua bulan lagi tidak lagi menjadi patokan.</p>
+<p>Kalau tanggal cetaknya datang lebih dulu, ikuti yang lebih dulu. Dan kalau tidak ada petunjuk sama sekali, simpan tertutup rapat, gunakan sendok bersih, dan habiskan secepatnya.</p>
+<p>Supaya tidak perlu mengingat, tulis tanggal buka di badan kemasan.</p>
+<h2>Bagaimana dengan makanan tanpa label tanggal?</h2>
+<p>Kue basah, lauk matang, dan camilan curah sering dijual tanpa tanggal. Tanyakan dua hal kepada penjual: kapan dibuat dan bagaimana menyimpannya. Beli secukupnya untuk segera dimakan.</p>
+<p>Kalau Anda memindahkan tepung atau kacang ke stoples, bawa serta tanggalnya. Potong bagian kemasan yang memuat tanggal, lalu tempelkan di luar stoples.</p>
+<h2>Pemeriksaan singkat di toko</h2>
+<p>Biasakan urutan ini sebelum barang masuk keranjang.</p>
+<ol>
+<li>Cari kata yang mendampingi tanggal, jangan hanya angkanya.</li>
+<li>Hitung apakah Anda sempat menghabiskannya sebelum tanggal itu.</li>
+<li>Periksa segel, penyok, bocor, atau kemasan yang menggembung.</li>
+<li>Pastikan produk dingin memang diletakkan di pendingin yang bekerja.</li>
+<li>Untuk barang promo, bandingkan jumlahnya dengan kebutuhan Anda.</li>
+</ol>
+<p>Kalau menemukan barang lewat tanggal di rak, beri tahu petugas toko. Orang berikutnya mungkin tidak sempat memeriksa.</p>
+<p>Tulisan ini panduan umum untuk di rumah. Bila Anda memproduksi makanan dan perlu menulis label, periksa aturan label pangan yang berlaku di BPOM, karena ketentuannya lebih rinci dan dapat berubah.</p>
+<h2>Tanggal yang diingatkan, sedang kami siapkan</h2>
+<p>Membaca tanggal hanya berguna kalau Anda mengingatnya pada waktu yang tepat. Pedaree dirancang untuk menyimpan tanggal kedaluwarsa bahan di dapur, lalu memberi kabar sebelum tanggal itu tiba. Layanannya belum dibuka untuk umum. Keputusan memakai atau membuang tetap ada pada Anda, setelah melihat keadaan bahannya.</p>
+<p>Untuk sekarang, ambil tiga kemasan dari rak Anda. Kalau Anda bisa menunjukkan tanggal kedaluwarsa di ketiganya, separuh pekerjaan sudah selesai.</p>
+`},{judul:`Cara menyimpan beras, cabai, tempe, sampai santan`,ringkas:`Setiap bahan punya tempat yang cocok. Ini panduan tujuh bahan dapur dan urutan mana yang dipakai dulu.`,kategori:`Cerita Dapur`,tanggal:`2026-12-23`,urut:`3`,draf:!1,id:`menyimpan-bahan-dapur-indonesia`,situs:`pedaree`,menit:5,html:`<p>Belanjaan sudah di meja: beras, cabai, bawang, kangkung, telur, tempe, dan sebungkus santan. Godaannya adalah memasukkan semuanya ke kulkas, lalu selesai.</p>
+<p>Padahal bawang tidak menyukai tempat lembap, sementara santan tidak bisa dibiarkan menunggu di meja. Tujuh bahan ini butuh perlakuan yang berbeda, dan sebagian harus segera masuk rencana masak.</p>
+<h2>Ringkasan untuk ditempel di kulkas</h2>
+<table>
+<thead>
+<tr>
+<th>Bahan</th>
+<th>Tempat simpan</th>
+<th>Giliran pakai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Santan segar</td>
+<td>Dingin, tertutup</td>
+<td>Paling awal</td>
+</tr>
+<tr>
+<td>Sayur daun</td>
+<td>Kulkas, terbungkus</td>
+<td>Awal</td>
+</tr>
+<tr>
+<td>Tempe</td>
+<td>Kulkas atau freezer</td>
+<td>Awal</td>
+</tr>
+<tr>
+<td>Cabai segar</td>
+<td>Kulkas, kering</td>
+<td>Tengah</td>
+</tr>
+<tr>
+<td>Telur</td>
+<td>Kulkas, dalam wadah</td>
+<td>Tengah</td>
+</tr>
+<tr>
+<td>Bawang utuh</td>
+<td>Kering, berangin</td>
+<td>Belakangan</td>
+</tr>
+<tr>
+<td>Beras</td>
+<td>Wadah rapat, kering</td>
+<td>Belakangan</td>
+</tr>
+</tbody></table>
+<p>Tabel ini sengaja memakai urutan, tanpa jumlah hari. Lama simpan sangat dipengaruhi kesegaran saat dibeli, suhu dapur, dan seberapa sering kulkas dibuka. Kalau kemasan mencantumkan petunjuk atau tanggal, ikuti yang tertulis di sana.</p>
+<h2>Santan: putuskan pada hari yang sama</h2>
+<p>Santan perasan segar termasuk bahan yang paling cepat rusak. Begitu sampai di rumah, tentukan nasibnya. Dimasak hari itu, atau langsung disimpan dingin.</p>
+<p>Kalau hanya butuh sedikit, bekukan sisanya dalam wadah kecil. Cetakan es batu bisa dipakai, lalu pindahkan potongan bekunya ke wadah tertutup bertanggal. Santan beku dapat terlihat pecah setelah dicairkan. Untuk gulai atau sayur lodeh, biasanya cukup diaduk saat dimasak.</p>
+<p>Santan kemasan berbeda urusannya. Selama belum dibuka, ikuti tempat simpan dan tanggal di labelnya. Setelah dibuka, pindahkan sisanya ke wadah tertutup di kulkas dan baca petunjuk lama pakainya.</p>
+<p>Santan yang berbau asam, berlendir, atau berubah warna dibuang saja. Merebusnya lagi bukan cara untuk menyelamatkannya.</p>
+<h2>Sayur daun: lembap sedikit, jangan basah</h2>
+<p>Kangkung dan bayam cepat layu karena kehilangan air. Namun daun yang basah juga cepat lembek. Yang dicari adalah keadaan di tengahnya.</p>
+<ol>
+<li>Lepaskan ikatan atau karetnya.</li>
+<li>Buang daun yang sudah kuning, sobek, atau berlendir.</li>
+<li>Bungkus dengan kertas atau kain bersih yang kering.</li>
+<li>Masukkan ke plastik atau wadah, lalu taruh di laci sayur.</li>
+<li>Cuci saat akan dimasak.</li>
+</ol>
+<p>Kalau Anda lebih suka mencuci semuanya sekaligus, tiriskan sampai benar-benar kering sebelum disimpan. Periksa kertasnya dan ganti bila basah.</p>
+<p>Jangan jejalkan laci sampai penuh. Daun yang terhimpit mudah memar, dan bagian yang rusak ikut mempercepat rusaknya daun di sekitarnya.</p>
+<h2>Tempe: masih berubah setelah dibeli</h2>
+<p>Tempe adalah hasil fermentasi, dan prosesnya dapat berlanjut setelah sampai di rumah. Di suhu ruang, tempe menghangat, warnanya menggelap, dan aromanya menguat. Pendinginan memperlambat perubahan itu.</p>
+<p>Simpan tempe di kulkas bila tidak dimasak segera. Untuk stok yang lebih lama, potong sesuai porsi, bungkus, lalu bekukan. Teksturnya bisa sedikit berubah, sehingga tempe beku cocok untuk ditumis, dibuat orek, atau dibacem.</p>
+<p>Tidak semua titik gelap berarti rusak, dan tempe yang sengaja dimatangkan memang dipakai dalam beberapa masakan daerah. Namun tempe yang berlendir, berbau busuk, atau ditumbuhi jamur berwarna yang tidak biasa sebaiknya tidak dimasak.</p>
+<h2>Cabai: air adalah masalahnya</h2>
+<p>Sebutir cabai busuk di dalam plastik bisa cepat merembet. Jadi, mulai dengan memilah. Pisahkan yang luka atau lembek, potong yang masih bisa dipakai hari itu, dan buang yang sudah busuk atau berjamur.</p>
+<p>Simpan cabai tanpa dicuci, lengkap dengan tangkainya, dalam wadah yang dialasi kertas. Kertas menyerap embun. Taruh wadahnya di kulkas dan ganti kertasnya kalau lembap.</p>
+<p>Punya cabai terlalu banyak saat harganya turun? Cuci, keringkan, lalu bekukan utuh. Setelah dicairkan cabai menjadi lunak, tetapi tetap berguna untuk sambal dan bumbu halus.</p>
+<h2>Telur: jangan bolak-balik suhu</h2>
+<p>Simpan telur dalam wadahnya di rak kulkas. Pintu kulkas lebih sering terkena udara hangat, jadi rak bagian dalam lebih stabil. Wadah juga melindungi cangkang dan mencegah telur menyerap bau bahan lain.</p>
+<p>Telur yang sudah dingin jangan dibiarkan lama di meja lalu dimasukkan kembali. Embun yang terbentuk membuat cangkangnya basah.</p>
+<p>Telur yang retak sejak dari penjual sebaiknya tidak dibeli. Kalau retak saat dibawa pulang, pecahkan ke wadah bersih, simpan dingin, dan segera masak sampai matang. Cuci tangan setelah memegang telur mentah.</p>
+<p>Banyak warung menyimpan telur di suhu ruang. Bila Anda melakukannya juga, pilih tempat sejuk, jauh dari kompor dan sinar matahari, dan beli dalam jumlah kecil.</p>
+<h2>Bawang: beri udara</h2>
+<p>Bawang merah dan bawang putih utuh lebih cocok di keranjang atau jaring terbuka. Tempatnya kering dan teduh. Plastik tertutup menahan embap, dan dari situlah tunas serta jamur sering bermula.</p>
+<p>Pisahkan dari kentang supaya keduanya lebih mudah diperiksa dan tidak saling melembapkan. Seminggu sekali, angkat keranjangnya dan cari yang lunak.</p>
+<p>Aturannya berubah setelah dikupas. Bawang kupas atau bumbu halus harus masuk kulkas dalam wadah tertutup. Untuk stok bumbu, freezer lebih cocok. Jangan menyimpan bawang putih dalam minyak di suhu ruang, karena keadaan tanpa udara itu dapat mendukung tumbuhnya kuman berbahaya.</p>
+<h2>Beras: jauhkan dari lembap dan kutu</h2>
+<p>Pakai wadah bertutup rapat yang bersih dan kering. Angkat dari lantai dan jauhkan dari dinding yang lembap. Gunakan takaran kering, karena tangan basah sudah cukup untuk membuat gumpalan.</p>
+<p>Kesalahan yang paling umum adalah menuang beras baru di atas sisa lama. Beras di dasar tidak pernah terpakai, dan kutu dari sana pindah ke beras baru. Habiskan dulu, bersihkan wadahnya, baru isi ulang. Beli sesuai kecepatan keluarga Anda menghabiskannya.</p>
+<p>Beras berkutu masih sering dibersihkan dan dimasak orang. Lain halnya dengan beras yang berjamur, menggumpal lembap, atau berbau apak. Yang seperti itu jangan dipakai.</p>
+<blockquote>
+<p>Tempat simpan yang tepat memberi waktu, tetapi tidak mengembalikan kesegaran.</p>
+</blockquote>
+<h2>Tiga menit setelah belanja</h2>
+<p>Kalau semua petunjuk ini terasa banyak, kerjakan menurut urutan bahaya. Masukkan dulu yang harus dingin: santan, daging, ikan, dan tempe. Setelah itu urus sayur daun dan cabai. Beras dan bawang boleh menunggu sampai Anda selesai minum.</p>
+<p>Beri tanggal pada wadah yang isinya tidak mudah dikenali, terutama bumbu halus dan bahan beku.</p>
+<h2>Hubungannya dengan Pedaree</h2>
+<p>Pedaree sedang kami siapkan untuk mencatat bahan beserta tempat simpan dan tanggalnya. Satuan dapur seperti ikat dan siung dirancang agar bisa langsung dipakai. Tahap awalnya untuk rumah tangga, dan belum dibuka untuk umum.</p>
+<p>Panduan tadi tetap berjalan tanpa itu semua. Mulailah dari bahan yang paling sering Anda buang, lalu perbaiki satu tempat simpannya dulu.</p>
+`},{judul:`Mengapa makanan di rumah terbuang, dan cara menguranginya`,ringkas:`Sebelum menyalahkan diri sendiri, catat dulu seminggu. Penyebabnya sering ada jauh sebelum makanan basi.`,kategori:`Wawasan`,tanggal:`2026-12-23`,urut:`4`,draf:!1,id:`makanan-terbuang-dimulai-dari-kebiasaan-di-rumah`,situs:`pedaree`,menit:5,html:`<p>Setengah ikat bayam yang menghitam. Nasi dari dua malam lalu. Sisa opor yang tidak ada lagi yang mau. Masing-masing terlihat sepele saat masuk tempat sampah, jadi jarang ada yang menjumlahkannya.</p>
+<p>Makanan terbuang memang sering dibahas dalam angka nasional yang besar. Tulisan ini tidak memuat angka itu, karena kami belum memeriksanya langsung di dokumen aslinya. Ada angka lain yang lebih dekat dan bisa Anda peroleh sendiri: berapa yang terbuang dari dapur Anda minggu ini.</p>
+<h2>Dua jenis yang perlu dibedakan</h2>
+<p>Sebagian makanan hilang sebelum sampai ke pembeli. Cabai busuk di perjalanan, gabah tercecer saat panen, atau tomat penyok di gudang. Dalam bahasa Inggris, bagian ini sering disebut <em>food loss</em>.</p>
+<p>Sebagian lain terbuang di toko, warung, resto, dan rumah. Sebutannya <em>food waste</em>. Di sinilah kebiasaan sehari-hari kita berperan.</p>
+<p>Untuk catatan di rumah, bedakan juga antara yang bisa dimakan dan yang memang tidak dimakan. Kulit bawang, tulang, dan cangkang telur lebih baik menjadi kompos bila memungkinkan, tetapi jangan membuat Anda merasa bersalah. Fokuskan perhatian pada makanan yang seharusnya sempat disantap.</p>
+<h2>Penyebabnya jarang hanya satu</h2>
+<p>Bayam yang busuk hari Jumat mungkin bermula dari belanja hari Minggu. Coba telusuri mundur dari tempat sampah. Biasanya jejaknya sampai ke salah satu titik berikut.</p>
+<h3>Saat belanja</h3>
+<p>Kita membeli tanpa melihat isi dapur. Kita tergoda harga murah untuk jumlah banyak. Atau kita membeli untuk rencana yang terlalu semangat, misalnya lima menu baru dalam seminggu yang ternyata penuh lembur.</p>
+<h3>Saat menyimpan</h3>
+<p>Bahan tertutup bahan lain. Sayur dimasukkan dalam keadaan basah. Sisa lauk disimpan di wadah yang tidak tembus pandang, tanpa tanggal, lalu tidak ada yang berani membukanya.</p>
+<h3>Saat memasak</h3>
+<p>Takaran dibuat berlebih supaya aman. Memasak untuk enam orang padahal dua di antaranya makan di luar. Takut kurang adalah alasan yang manusiawi, terutama kalau sering ada tamu.</p>
+<h3>Saat makan</h3>
+<p>Piring diisi penuh sejak awal, atau anak diberi porsi orang dewasa. Makanan yang sudah tercampur di piring sulit disimpan lagi.</p>
+<p>Setiap titik membutuhkan perbaikan yang berbeda. Wadah kedap udara yang mahal tidak akan menolong kalau masalahnya ada pada belanja berlebih.</p>
+<h2>Catat tujuh hari, tanpa mengubah apa pun</h2>
+<p>Tempel selembar kertas dekat tempat sampah. Setiap kali membuang makanan yang tadinya bisa dimakan, tulis tiga hal: apa, kira-kira berapa nilainya, dan mengapa. Tidak perlu timbangan.</p>
+<p>Selama minggu pertama, jangan mencoba menjadi lebih baik dulu. Tujuannya melihat keadaan yang biasa. Beri tahu orang serumah bahwa kertas itu tidak dipakai untuk mencari siapa yang salah.</p>
+<p>Berikut contoh catatannya. Semua rupiah di sini angka contoh.</p>
+<table>
+<thead>
+<tr>
+<th>Yang dibuang</th>
+<th>Perkiraan nilai</th>
+<th>Sebab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nasi sisa</td>
+<td>Rp9.000</td>
+<td>Masak berlebih</td>
+</tr>
+<tr>
+<td>Bayam dan kangkung</td>
+<td>Rp12.000</td>
+<td>Belanja terlalu banyak</td>
+</tr>
+<tr>
+<td>Lauk matang</td>
+<td>Rp15.000</td>
+<td>Terlupa di kulkas</td>
+</tr>
+<tr>
+<td>Sisa santan</td>
+<td>Rp6.000</td>
+<td>Tidak ada rencana pakai</td>
+</tr>
+</tbody></table>
+<p>Jumlahnya Rp42.000 dalam seminggu. Kalau setiap minggu sama, setahun menjadi Rp42.000 x 52, yaitu Rp2.184.000.</p>
+<p>Hitungan setahun ini hanya gambaran. Satu minggu bisa kebetulan boros karena ada arisan, atau hemat karena Anda pergi. Catat lagi dua atau tiga minggu sebelum menarik kesimpulan.</p>
+<h2>Pilih satu perbaikan dari catatan Anda</h2>
+<p>Lihat baris yang nilainya paling besar atau paling sering muncul. Kerjakan yang itu dulu.</p>
+<p><strong>Kalau nasi yang sering tersisa,</strong> kurangi takaran beras sedikit demi sedikit, misalnya setengah gelas. Siapkan cadangan yang cepat dibuat supaya Anda tidak cemas kekurangan. Nasi yang akan disimpan perlu segera didinginkan dalam wadah dangkal dan masuk kulkas. Jangan dibiarkan semalaman di meja.</p>
+<p><strong>Kalau sayur yang layu,</strong> kurangi jumlahnya atau bagi belanja menjadi dua kali. Rencanakan sayur daun untuk hari-hari pertama, lalu wortel, kol, atau labu untuk sisanya.</p>
+<p><strong>Kalau lauk yang terlupa,</strong> sediakan satu rak khusus makanan matang. Tulis tanggalnya. Tetapkan satu malam dalam seminggu untuk menghabiskan yang masih baik, tanpa memasak menu baru.</p>
+<p><strong>Kalau sisa piring yang banyak,</strong> mulai dengan porsi kecil dan boleh tambah. Letakkan lauk di tengah, biarkan setiap orang mengambil sesuai laparnya.</p>
+<p><strong>Kalau bumbu dan bahan setengah pakai,</strong> cari menu kedua sebelum membeli. Santan untuk opor bisa dibagi untuk sayur lodeh. Kalau tidak ada rencana kedua, beli ukuran yang lebih kecil walaupun harga per gramnya lebih tinggi.</p>
+<blockquote>
+<p>Barang murah menjadi mahal ketika separuhnya masuk tempat sampah.</p>
+</blockquote>
+<p>Contohnya, sekilo tomat seharga Rp12.000 terlihat lebih hemat daripada setengah kilo seharga Rp7.000. Kalau setengah dari sekilo itu busuk, Anda membayar Rp12.000 untuk setengah kilo yang terpakai. Pilihan kecil menghemat Rp5.000. Angka ini juga contoh.</p>
+<h2>Batas yang tidak boleh dilanggar</h2>
+<p>Mengurangi sampah bukan alasan untuk memakan yang sudah tidak aman. Makanan berjamur, berlendir, berbau tidak biasa, atau terlalu lama berada di suhu ruang sebaiknya dibuang. Memanaskan ulang tidak selalu menghilangkan bahayanya.</p>
+<p>Kalau berbagi makanan berlebih kepada tetangga, bagikan selagi masih baik. Sebutkan kapan dimasak dan apa isinya, terutama bahan yang sering menimbulkan alergi seperti kacang, telur, dan udang. Jangan memberikan sesuatu yang Anda sendiri ragu memakannya.</p>
+<p>Untuk sisa yang tidak bisa dimakan, kompos adalah tujuan berikutnya. Kompos memberi manfaat pada sisa tersebut, tetapi uang dan tenaga untuk membuat makanannya sudah telanjur keluar. Mencegah tetap didahulukan.</p>
+<h2>Siapa yang ikut memutuskan?</h2>
+<p>Sering kali satu orang memasak, orang lain berbelanja, dan semua orang makan. Perubahan yang diputuskan sendirian mudah gagal.</p>
+<p>Coba sepakati satu kebiasaan kecil bersama, seperti memberi kabar sebelum sore kalau tidak makan di rumah. Pesan singkat itu bisa mencegah satu porsi terbuang tanpa biaya apa pun. Untuk acara keluarga, tanyakan jumlah tamu sehari sebelumnya dan siapkan wadah bagi yang ingin membawa pulang.</p>
+<h2>Bagian yang ingin dibantu Pedaree</h2>
+<p>Dua penyebab tadi, yaitu belanja tanpa tahu isi dapur dan bahan yang terlupa, menjadi alasan Pedaree dirancang. Layanan ini kami siapkan untuk menunjukkan apa yang masih ada dan mengingatkan bahan yang perlu didahulukan. Pedaree belum dibuka, dan kami belum memiliki hasil yang bisa diklaim.</p>
+<p>Kertas di dekat tempat sampah tetap menjadi awal yang baik. Setelah tujuh hari, Anda akan tahu satu hal yang tidak bisa dijawab statistik mana pun: apa yang paling sering terbuang di rumah Anda sendiri.</p>
+`},{judul:`Stok dapur warung: hitung minimum, sisa, dan yang terbuang`,ringkas:`Contoh hitungan sederhana untuk warung dan resto kecil, cukup dengan buku tulis dan timbangan.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`5`,draf:!1,id:`stok-dapur-warung-dan-resto-kecil`,situs:`pedaree`,menit:5,html:`<p>Pukul 11.30, pembeli mulai antre, dan telur tinggal enam butir. Seseorang harus lari ke toko terdekat dan membayar harga eceran. Pada hari yang sama, seikat besar kangkung di belakang dapur sudah menguning.</p>
+<p>Kehabisan dan kelebihan bisa terjadi bersamaan di dapur yang sama. Tiga hitungan berikut membantu Anda melihatnya lebih awal. Semua angka dalam tulisan ini adalah angka contoh. Ganti dengan catatan warung Anda sendiri.</p>
+<h2>Hitungan 1: kapan harus belanja lagi</h2>
+<p>Stok minimum adalah batas yang memberi tanda &quot;pesan sekarang&quot;. Rumusnya:</p>
+<p><strong>Stok minimum = pemakaian per hari x lama barang datang + cadangan</strong></p>
+<p>Misalnya sebuah warung memakai telur 3 kg per hari. Pemasok butuh 2 hari untuk mengantar. Pemilik ingin cadangan untuk 1 hari, yaitu 3 kg.</p>
+<p>Stok minimumnya 3 x 2 + 3 = 9 kg. Begitu telur tersisa 9 kg, pesan. Selama menunggu dua hari, 6 kg terpakai. Saat kiriman datang, masih ada 3 kg sebagai cadangan.</p>
+<h3>Lalu, pesan berapa?</h3>
+<p>Tentukan dulu berapa yang sanggup disimpan dan dihabiskan dengan baik. Kalau warung ini ingin punya 15 kg setelah barang datang, atau cukup untuk 5 hari, maka pesanannya 15 - 3 = 12 kg.</p>
+<p>Pemakaian harian sebaiknya diambil dari catatan dua minggu, lalu dirata-rata. Pisahkan hari ramai bila perbedaannya jauh. Warung dekat kantor yang sepi pada akhir pekan tidak cocok memakai satu angka untuk tujuh hari.</p>
+<h3>Jangan pakai rumus yang sama untuk semua bahan</h3>
+<p>Beras, minyak, dan gula boleh punya cadangan lebih banyak. Sayur daun, ikan, dan santan tidak. Untuk bahan yang cepat rusak, lebih aman membeli harian menurut perkiraan porsi. Menambah cadangan kangkung untuk tiga hari bisa berarti menambah sampah.</p>
+<h2>Hitungan 2: kartu stok yang bisa diisi sambil bekerja</h2>
+<p>Kartu stok adalah buku harian satu bahan. Setiap barang masuk, dipakai, atau dibuang, sisanya dihitung lagi.</p>
+<p>Contoh kartu cabai rawit, dalam kilogram:</p>
+<table>
+<thead>
+<tr>
+<th>Kejadian</th>
+<th>Jumlah</th>
+<th>Sisa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stok awal</td>
+<td></td>
+<td>2,0</td>
+</tr>
+<tr>
+<td>Belanja Senin</td>
+<td>+3,0</td>
+<td>5,0</td>
+</tr>
+<tr>
+<td>Dipakai Senin</td>
+<td>-1,2</td>
+<td>3,8</td>
+</tr>
+<tr>
+<td>Busuk, dibuang</td>
+<td>-0,3</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>Dipakai Selasa</td>
+<td>-1,4</td>
+<td>2,1</td>
+</tr>
+</tbody></table>
+<p>Menurut kartu, Selasa malam masih ada 2,1 kg. Sekarang timbang yang benar-benar ada. Kalau timbangan menunjukkan 1,9 kg, ada selisih 0,2 kg.</p>
+<p>Selisih belum berarti ada yang mengambil. Penyebab yang sering ditemui lebih biasa: bahan dipakai untuk makan karyawan, takaran sambal dilebihkan, ada yang lupa menulis, atau cabai menyusut karena airnya berkurang. Tulis angka hasil timbangan sebagai sisa yang baru, catat selisihnya, lalu cari sebabnya selagi masih ingat.</p>
+<p>Mulailah dengan lima sampai sepuluh bahan yang paling banyak menghabiskan uang. Garam dan lada cukup dilihat seminggu sekali.</p>
+<h2>Hitungan 3: berapa rupiah yang terbuang</h2>
+<p>Siapkan satu ember atau wadah khusus untuk bahan yang seharusnya bisa dijual atau dimasak. Timbang sebelum dibuang, tulis sebabnya, lalu kalikan dengan harga beli.</p>
+<p>Contoh satu minggu:</p>
+<table>
+<thead>
+<tr>
+<th>Bahan terbuang</th>
+<th>Jumlah x harga</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cabai busuk</td>
+<td>0,3 kg x Rp50.000</td>
+<td>Rp15.000</td>
+</tr>
+<tr>
+<td>Kangkung layu</td>
+<td>8 ikat x Rp3.000</td>
+<td>Rp24.000</td>
+</tr>
+<tr>
+<td>Nasi sisa</td>
+<td>4 kg x Rp6.000</td>
+<td>Rp24.000</td>
+</tr>
+<tr>
+<td>Ayam rusak</td>
+<td>0,5 kg x Rp40.000</td>
+<td>Rp20.000</td>
+</tr>
+</tbody></table>
+<p>Jumlahnya Rp83.000. Kalau belanja bahan minggu itu Rp3.320.000, maka yang terbuang:</p>
+<p>Rp83.000 : Rp3.320.000 x 100 = 2,5 persen.</p>
+<p>Angka 2,5 persen ini tidak perlu dibandingkan dengan warung orang lain, karena menu dan cara mencatatnya berbeda. Bandingkan dengan minggu Anda sebelumnya.</p>
+<blockquote>
+<p>Yang tidak ditimbang sebelum dibuang akan terasa seperti tidak pernah hilang.</p>
+</blockquote>
+<h3>Jangan lupakan susut saat dikupas</h3>
+<p>Kulit dan pangkal sayur berbeda dari bahan busuk, tetapi tetap memengaruhi biaya. Misalnya Anda membeli 5 kg bawang merah seharga Rp150.000. Setelah dikupas, tersisa 4,5 kg. Harga bawang yang siap dipakai adalah Rp150.000 : 4,5, atau sekitar Rp33.300 per kg. Pakai angka ini ketika menghitung modal menu, supaya harga jual tidak terlalu rendah.</p>
+<h2>Menyatukan ketiganya setiap minggu</h2>
+<p>Pada malam yang sama setiap minggu, hitung nilai stok yang tersisa. Setelah itu pakai rumus berikut:</p>
+<p><strong>Bahan terpakai = stok awal + belanja - stok akhir</strong></p>
+<p>Contohnya, stok awal bernilai Rp1.200.000, belanja Rp3.320.000, dan stok akhir Rp1.020.000. Bahan terpakai adalah Rp3.500.000.</p>
+<p>Sekarang bandingkan dengan kebutuhan menurut resep. Kalau jumlah porsi yang terjual seharusnya memakai bahan senilai Rp3.380.000, ada perbedaan Rp120.000. Dari jumlah itu, Rp83.000 sudah dijelaskan oleh catatan bahan terbuang. Sisanya, Rp37.000, perlu dicari.</p>
+<p>Mungkin porsinya terlalu besar. Mungkin ada pesanan gratis yang tidak dicatat. Anda sudah tahu besarnya, jadi pencariannya lebih terarah.</p>
+<h2>Dari angka menjadi keputusan</h2>
+<p>Catatan hanya berguna kalau mengubah sesuatu. Beberapa contoh:</p>
+<ul>
+<li>Kangkung layu tiga minggu berturut-turut. Kurangi pembelian, atau jadikan menu itu hanya tersedia pada hari ramai.</li>
+<li>Nasi banyak tersisa setiap malam. Masak kelompok terakhir dalam jumlah lebih kecil.</li>
+<li>Telur sering habis sebelum kiriman datang. Naikkan cadangan atau cari pemasok yang lebih dekat.</li>
+<li>Ayam rusak karena kulkas terlalu penuh. Belanja lebih sering, dan periksa apakah pendinginnya bekerja baik.</li>
+</ul>
+<p>Bahan yang sudah tidak layak tidak boleh diolah kembali demi menurunkan angka terbuang. Kesehatan pembeli dan nama warung jauh lebih mahal.</p>
+<h2>Kesalahan yang membuat hitungan meleset</h2>
+<p><strong>Satuan bercampur.</strong> Belanja ditulis dalam ikat, pemakaian dalam gram. Tetapkan satu satuan untuk setiap bahan, atau timbang sekali untuk tahu berat rata-rata seikat.</p>
+<p><strong>Semua orang mencatat, tidak ada yang bertanggung jawab.</strong> Pilih satu orang untuk setiap giliran kerja.</p>
+<p><strong>Catatan dipakai untuk menghukum.</strong> Karyawan yang takut dimarahi akan membuang diam-diam. Sampaikan sejak awal bahwa yang dicari adalah sebabnya.</p>
+<p><strong>Harga lama terus dipakai.</strong> Harga cabai mudah berubah. Perbarui harga di catatan sesuai nota terakhir.</p>
+<h2>Posisi Pedaree saat ini</h2>
+<p>Pedaree dirancang untuk rumah tangga serta resto dan usaha makanan. Namun tahap awalnya kami siapkan untuk rumah tangga, dan fitur dapur usaha belum memiliki jadwal. Jadi, jangan menunggu kami untuk mulai menghitung.</p>
+<p>Buku tulis sudah memadai. Pilih satu bahan yang paling sering habis mendadak, hitung stok minimumnya malam ini, lalu tempel angkanya di tempat bahan itu disimpan.</p>
+`},{judul:`Mencatat stok dapur tanpa menyerah di minggu kedua`,ringkas:`Mengapa catatan dapur sering berhenti, dan cara ringan yang masih jalan saat Anda sedang repot.`,kategori:`Cerita Dapur`,tanggal:`2026-12-23`,urut:`6`,draf:!1,id:`mencatat-stok-dapur-tanpa-cepat-menyerah`,situs:`pedaree`,menit:5,html:`<p>Hari pertama, semuanya ditulis. Beras 5 kilogram, telur 14 butir, kecap setengah botol. Hari keempat, ada yang memasak mi tengah malam dan tidak mencatat telurnya. Minggu kedua, daftar itu masih menempel di kulkas, tetapi tidak ada lagi yang percaya isinya.</p>
+<p>Kalau ini pernah terjadi pada Anda, kemungkinan besar masalahnya ada pada cara mencatat yang terlalu berat. Dapur bergerak terus, sedangkan tangan yang memasak sering basah dan terburu-buru.</p>
+<h2>Lima alasan orang berhenti</h2>
+<p><strong>1. Terlalu banyak yang dicatat.</strong> Garam, merica, dan kayu manis ikut masuk daftar. Padahal garam habis sekali dalam waktu lama, dan membelinya lagi mudah.</p>
+<p><strong>2. Harus dicatat setiap kali memasak.</strong> Sekali masak bisa memakai delapan bahan. Mengurangi delapan angka sambil menjaga api kompor adalah permintaan yang berlebihan.</p>
+<p><strong>3. Angkanya terlalu teliti.</strong> Tidak ada yang mau menimbang sisa tepung sesudah membuat bakwan. Kalau metodenya menuntut itu, metodenya yang harus diubah.</p>
+<p><strong>4. Hanya satu orang yang peduli.</strong> Orang lain mengambil tanpa memberi tahu, lalu pencatatnya merasa bekerja sendirian.</p>
+<p><strong>5. Manfaatnya tidak terasa.</strong> Catatan diisi setiap hari, tetapi tidak pernah dibuka saat menulis daftar belanja. Pekerjaannya ada, hasilnya tidak.</p>
+<p>Metode yang bertahan harus mengurangi kelima beban itu. Caranya dengan mencatat lebih sedikit, lebih kasar, dan pada waktu yang tepat.</p>
+<h2>Pilih bahan yang layak dicatat</h2>
+<p>Ajukan dua pertanyaan untuk setiap bahan. Apakah saya repot kalau bahan ini habis mendadak? Apakah bahan ini sering terbuang?</p>
+<p>Kalau keduanya dijawab tidak, coret. Kebanyakan bumbu kering akan hilang dari daftar. Yang tersisa mungkin beras, telur, minyak, gas, susu anak, sayur daun, dan lauk beku.</p>
+<p>Batasi dulu sampai sepuluh bahan. Angka sepuluh ini sekadar batas agar daftarnya muat dalam sekali pandang. Bahan lain boleh ditambahkan setelah kebiasaannya terbentuk.</p>
+<h2>Ganti angka dengan tiga keadaan</h2>
+<p>Untuk banyak bahan di rumah, jumlah persis tidak mengubah keputusan. Yang ingin Anda ketahui hanya apakah perlu membeli.</p>
+<table>
+<thead>
+<tr>
+<th>Tanda</th>
+<th>Artinya</th>
+<th>Tindakan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aman</td>
+<td>Cukup sampai belanja berikutnya</td>
+<td>Tidak ada</td>
+</tr>
+<tr>
+<td>Tipis</td>
+<td>Mungkin tidak cukup</td>
+<td>Masuk daftar belanja</td>
+</tr>
+<tr>
+<td>Habis</td>
+<td>Tidak ada cadangan</td>
+<td>Beli atau ganti menu</td>
+</tr>
+</tbody></table>
+<p>Kecap yang tinggal seperempat botol cukup ditulis &quot;tipis&quot;. Telur boleh tetap memakai angka karena mudah dihitung. Campuran seperti ini wajar. Pakai satuan yang memang Anda ucapkan di dapur, seperti ikat, siung, atau sendok makan.</p>
+<h2>Tiga metode, dari yang paling ringan</h2>
+<h3>Coret saat habis</h3>
+<p>Tulis nama bahan penting di selembar kertas. Setiap kali ada yang tipis, lingkari namanya. Saat berbelanja, foto kertas itu. Sesudah dibeli, hapus lingkarannya. Papan tulis kecil atau kertas yang dilaminasi membuatnya bisa dipakai berulang.</p>
+<p>Metode ini cocok untuk keluarga yang masalah utamanya kehabisan. Kelemahannya, ia tidak memberi tahu bahan mana yang hampir kedaluwarsa.</p>
+<h3>Daftar &quot;pakai dulu&quot;</h3>
+<p>Tulis hanya bahan yang harus segera dihabiskan, paling banyak lima. Contohnya: setengah kol, tempe, santan terbuka. Hapus setelah dimasak.</p>
+<p>Cara ini cocok kalau yang sering terjadi adalah bahan terbuang. Letakkan daftarnya di pintu kulkas, sejajar mata, karena di situlah pertanyaan &quot;masak apa&quot; biasanya muncul.</p>
+<h3>Foto sebelum belanja</h3>
+<p>Buka kulkas dan lemari, lalu ambil dua atau tiga foto sebelum berangkat. Di pasar, lihat fotonya ketika ragu. Tidak ada tulisan sama sekali.</p>
+<p>Kelemahannya, barang di belakang tidak tampak. Jadi geser dulu yang di depan. Untuk orang yang sudah berkali-kali gagal mencatat, metode ini awal yang masuk akal.</p>
+<p>Pilih satu sesuai masalah Anda. Menjalankan ketiganya sekaligus hanya mengulang kesalahan lama.</p>
+<blockquote>
+<p>Catatan kasar yang dipakai lebih berguna daripada catatan rapi yang ditinggalkan.</p>
+</blockquote>
+<h2>Tempelkan pada kebiasaan yang sudah ada</h2>
+<p>Mengandalkan ingatan untuk &quot;sering mencatat&quot; jarang berhasil. Kaitkan dengan sesuatu yang pasti Anda lakukan.</p>
+<ul>
+<li>Setelah belanja, sebelum kantong dilipat, tulis bahan penting yang baru datang.</li>
+<li>Saat membuang kemasan kosong, tandai barangnya habis.</li>
+<li>Malam sebelum belanja, periksa daftar sambil melihat rak.</li>
+</ul>
+<p>Perhatikan bahwa memasak tidak ada dalam daftar itu. Anda boleh memasak dengan tenang. Selisihnya dibereskan ketika memeriksa rak sebelum belanja.</p>
+<p>Berapa lama waktunya? Coba hitung dengan angka contoh. Sepuluh bahan, masing-masing diperiksa 15 detik, berarti 150 detik atau dua setengah menit. Kalau pemeriksaan Anda memakan waktu jauh lebih lama, daftarnya mungkin terlalu panjang.</p>
+<h2>Rencana empat minggu</h2>
+<p><strong>Minggu pertama: lima bahan.</strong> Pilih yang paling sering habis atau terbuang. Jangan membeli buku khusus atau wadah baru.</p>
+<p><strong>Minggu kedua: pakai daftarnya.</strong> Belanja hanya setelah melihat catatan. Pada tahap ini Anda mulai tahu apakah catatan itu membantu, misalnya karena tidak jadi membeli kecap ketiga.</p>
+<p><strong>Minggu ketiga: ajak satu orang.</strong> Berikan tugas yang sangat jelas, seperti melingkari susu ketika kotak terakhir dibuka. &quot;Tolong bantu catat&quot; terlalu umum untuk diingat.</p>
+<p><strong>Minggu keempat: buang yang tidak berguna.</strong> Bahan yang tidak pernah mengubah keputusan belanja dikeluarkan dari daftar. Baru setelah itu pertimbangkan menambah yang lain.</p>
+<h2>Ketika catatan sudah kacau</h2>
+<p>Akan ada minggu ketika anak sakit, tamu datang, atau Anda terlalu lelah. Catatan akan salah. Itu bagian yang normal dari metode ini.</p>
+<p>Jangan mencoba mengingat semua yang terlewat. Berdirilah di depan rak, lihat keadaan sekarang, lalu tulis ulang. Yang lama dibuang. Karena bahannya hanya beberapa, memulai lagi tidak memakan banyak waktu.</p>
+<p>Kalau catatan selalu kacau pada bahan yang sama, cari sebabnya. Mungkin camilan diambil semua orang sehingga mustahil dihitung. Beli dalam jumlah tetap setiap minggu dan berhenti mencatatnya.</p>
+<h2>Tanda bahwa metode Anda cocok</h2>
+<p>Kerapian bukan ukurannya. Lihat perubahan kecil: Anda tidak lagi menelepon rumah dari pasar, barang dobel berkurang, atau ada bahan yang sempat dimasak karena tertulis di pintu kulkas.</p>
+<p>Kalau setelah sebulan tidak ada yang berubah, ganti metodenya. Ada pula rumah yang tidak membutuhkan catatan, misalnya karena belanja harian sedikit dan selalu habis. Tidak perlu menambah pekerjaan demi terlihat teratur.</p>
+<h2>Pertanyaan yang masih kami kerjakan</h2>
+<p>Kesulitan yang sama menjadi tantangan terbesar dalam merancang Pedaree: bagaimana mencatat stok tanpa menambah pekerjaan rumah. Rancangannya sederhana. Masukkan bahan sesudah belanja, kurangi saat memasak, lalu terima pengingat ketika stok menipis atau mendekati kedaluwarsa. Anjuran belanjanya tidak akan pernah berubah menjadi pesanan otomatis.</p>
+<p>Bagian &quot;kurangi saat memasak&quot; adalah yang paling kami khawatirkan, karena di situlah banyak orang berhenti. Pedaree belum dibuka untuk umum, dan kami ingin tahu dulu cara Anda. Kalau pernah mencatat isi dapur lalu berhenti, ceritakan pada hari keberapa dan apa yang terjadi hari itu.</p>
 `}],dt=e=>new Date(`${e}T00:00:00`).toLocaleDateString(`id-ID`,{day:`numeric`,month:`long`,year:`numeric`}),ft=e=>h[e.situs]??b,pt=ut.length>0;function mt({d:e,kecuali:t}){let n=t?ut.filter(e=>e!==t).slice(0,3):e===b?ut.slice(0,6):ut;return n.length?w.jsx(`section`,{className:`artikel-daftar`,id:t?void 0:`artikel`,"aria-labelledby":`j-artikel`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-artikel`,judul:t?`Baca juga`:e===b?`Cerita dan pengetahuan dari ekosistem`:`Artikel ${e.nama}`}),w.jsx(`ul`,{children:n.map(t=>w.jsxs(`li`,{style:{"--accent":ft(t).aksen},children:[w.jsxs(`p`,{className:`artikel-info`,children:[w.jsx(`b`,{children:t.kategori}),e===b&&t.situs!==`chefgenie`?`${ft(t).nama}, `:``,dt(t.tanggal)]}),w.jsx(`h3`,{children:t.judul}),w.jsx(`p`,{children:t.ringkas}),w.jsx(nt,{href:ft(t)===e?`./artikel/${t.id}/`:`${g(ft(t))}artikel/${t.id}/`,"aria-label":`Baca: ${t.judul}`,children:`Baca artikel`})]},t.situs+t.id))})]})}):null}var ht=new URL(`alur-lumbung-BYld3kNx.webp`,import.meta.url).href,gt=new URL(`alur-pasaree-7xvOv38d.webp`,import.meta.url).href,_t=new URL(`alur-pawonee-mcNc1tcA.webp`,import.meta.url).href,vt=new URL(`alur-pedaree-MxTGH7-5.webp`,import.meta.url).href,yt=new URL(`alur-titeny-BCtvvCBZ.webp`,import.meta.url).href,bt=new URL(`alur-titipo-BtzFmUeu.webp`,import.meta.url).href,xt=new URL(`daun-zaRriPNJ.webp`,import.meta.url).href,St=Object.assign({"../aset/alur-lumbung.webp":ht,"../aset/alur-pasaree.webp":gt,"../aset/alur-pawonee.webp":_t,"../aset/alur-pedaree.webp":vt,"../aset/alur-titeny.webp":yt,"../aset/alur-titipo.webp":bt});function Ct({aktif:e,judul:t}){return w.jsxs(`section`,{className:`perjalanan`,id:`perjalanan`,"aria-labelledby":`j-perjalanan`,children:[w.jsx(`img`,{className:`daun kiri`,src:xt,alt:``,loading:`lazy`}),w.jsx(`img`,{className:`daun kanan`,src:xt,alt:``,loading:`lazy`}),w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-perjalanan`,label:`Perjalanan Pangan ChefGenie`,judul:t}),w.jsx(`ol`,{className:`alur`,children:y.map(([t,n],r)=>w.jsxs(`li`,{className:t===e?`aktif`:void 0,children:[w.jsx(`img`,{src:St[`../aset/alur-${t}.webp`],alt:``,width:`456`,height:`318`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsxs(`h3`,{children:[w.jsx(`span`,{className:`nomor`,children:r+1}),t===e?h[t].nama:w.jsx(`a`,{href:g(h[t]),children:h[t].nama})]}),w.jsx(`p`,{children:n})]})]},t))}),w.jsxs(`p`,{className:`siklus`,children:[w.jsx(lt,{n:`daur`}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:`Siklus berkelanjutan:`}),` wawasan dari Titeny membantu keputusan produksi, distribusi, dan konsumsi berikutnya.`]})]}),w.jsx(`p`,{className:`catatan`,children:`Ini rancangan alur. Sambungan data dan transaksi antarlayanan masih kami siapkan.`})]})]})}var wt=Object.assign({"../aset/kartu-lumbung.webp":l,"../aset/kartu-pasaree.webp":u,"../aset/kartu-pawonee.webp":d,"../aset/kartu-pedaree.webp":f,"../aset/kartu-titeny.webp":p,"../aset/kartu-titipo.webp":m}),Tt=`pedaree`,Et=document.documentElement.dataset.artikel;c.createRoot(document.getElementById(`root`)).render(Et?w.jsx(function({d:e,id:t}){let n=ut.find(n=>n.id===t&&ft(n)===e),r=C.useRef(null),[i,a]=C.useState(null),[o,s]=C.useState(null);return C.useEffect(()=>{let e=()=>{let e=getSelection(),t=e.toString().replace(/\s+/g,` `).trim();if(e.isCollapsed||!r.current?.contains(e.anchorNode)||!r.current.contains(e.focusNode)||t.length<12||t.length>280)return a(null);let n=e.getRangeAt(0).getBoundingClientRect();a({teks:t,x:Math.min(Math.max(n.left+n.width/2,100),innerWidth-100)+scrollX,y:n.bottom+scrollY+12})};return document.addEventListener(`selectionchange`,e),()=>document.removeEventListener(`selectionchange`,e)},[]),w.jsxs(w.Fragment,{children:[w.jsx(at,{d:e,artikel:n,ajakan:[`#ajakan`,e===b?`Ikut Membangun`:`Beri Masukan`],menu:[[`#artikel`,`Artikel`],[`#perjalanan`,`Ekosistem`]]}),w.jsxs(`main`,{style:{"--accent":e.aksen},children:[w.jsxs(`article`,{className:`artikel`,children:[w.jsxs(`header`,{children:[w.jsx(rt,{ikon:e===b?`hemat`:n.situs,children:n.kategori}),w.jsx(`h1`,{children:n.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:n.ringkas}),w.jsxs(`div`,{className:`artikel-alat`,children:[w.jsxs(`p`,{children:[dt(n.tanggal),`, `,n.menit,` menit baca`]}),w.jsx(k,{d:e,artikel:n,kelas:`tombol kedua`,children:`Bagikan artikel`})]})]}),w.jsx(`div`,{className:`prosa`,ref:r,dangerouslySetInnerHTML:{__html:n.html}}),w.jsx(`p`,{className:`petunjuk`,children:`Sorot satu kalimat untuk membagikannya sebagai gambar.`}),ut.length>1||w.jsxs(nt,{href:`#awal`,children:[`Kembali ke `,e.nama]})]}),w.jsx(mt,{d:e,kecuali:n}),w.jsx(ot,{d:e,judul:e===b?`Bergabung dengan Ekosistem ChefGenie`:e.ajakan[0],teks:e===b?`Mari bersama membangun masa depan pangan Indonesia yang lebih baik.`:e.ajakan[1]})]}),w.jsx(st,{d:e}),i&&!o&&w.jsx(`button`,{type:`button`,className:`tombol utama sorot`,style:{left:i.x,top:i.y},onMouseDown:e=>e.preventDefault(),onClick:()=>s(Ee(e,n,i.teks)),children:`Bagikan kutipan`}),o&&w.jsx(we,{it:o,tutup:()=>{s(null),a(null)}})]})},{d:h[Tt]??b,id:Et}):w.jsx(function({slug:e}){let t=h[e];return w.jsxs(w.Fragment,{children:[w.jsx(at,{d:t,ajakan:[`#ajakan`,`Beri Masukan`],menu:[[`#masalah`,`Masalah`],[`#cara`,`Cara Kerja`],[`#perjalanan`,`Ekosistem`],...pt?[[`#artikel`,`Artikel`]]:[]]}),w.jsxs(`main`,{style:{"--accent":t.aksen},children:[w.jsxs(`section`,{className:`hero hero-divisi`,id:`awal`,children:[w.jsx(`div`,{className:`hero-foto`,children:w.jsx(`img`,{src:wt[`../aset/kartu-${e}.webp`],width:`680`,height:`700`,fetchPriority:`high`,alt:`Ilustrasi ${t.nama}`})}),w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`hero-teks`,children:[w.jsx(rt,{ikon:e,children:t.kategori}),w.jsx(`h1`,{children:t.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:t.ringkas}),w.jsxs(`div`,{className:`deret`,children:[w.jsx(tt,{href:`#cara`,children:t.cta}),w.jsx(tt,{jenis:`kedua`,panah:!1,href:`#masalah`,children:`Masalah yang Diselesaikan`})]})]})})]}),w.jsx(`section`,{className:`masalah`,id:`masalah`,"aria-labelledby":`j-masalah`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-masalah`,label:`Masalah dan Jawaban`,judul:`Masalah yang kami lihat`,children:t.cerita}),w.jsx(`ul`,{children:t.jawaban.map(([e,n])=>w.jsxs(`li`,{children:[w.jsx(`h3`,{children:e}),w.jsxs(`p`,{children:[w.jsxs(`b`,{children:[`Jawaban `,t.nama]}),n]})]},e))})]})}),w.jsx(`section`,{className:`cara`,id:`cara`,"aria-labelledby":`j-cara`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-cara`,judul:`Cara kerjanya`}),w.jsx(`ol`,{children:t.langkah.map(([e,t],n)=>w.jsxs(`li`,{children:[w.jsx(`span`,{className:`nomor`,children:n+1}),w.jsx(`h3`,{children:e}),w.jsx(`p`,{children:t})]},e))})]})}),w.jsx(`section`,{className:`pengguna`,"aria-labelledby":`j-pengguna`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-pengguna`,children:`Untuk siapa`}),w.jsx(`dl`,{children:t.pengguna.map(([e,t])=>w.jsxs(`div`,{children:[w.jsx(`dt`,{children:e}),w.jsx(`dd`,{children:t})]},e))})]}),w.jsxs(`aside`,{children:[w.jsxs(`h2`,{children:[w.jsx(`span`,{className:`bulat`,children:w.jsx(lt,{n:e})}),`Sampai mana sekarang`]}),w.jsxs(`p`,{children:[t.nama,` masih berupa ide yang sedang kami siapkan, dan belum dibuka untuk umum.`]}),w.jsx(`p`,{children:t.mulai}),w.jsxs(nt,{href:_(t),children:[`Baca dokumen `,t.nama]})]})]})}),w.jsx(Ct,{aktif:e,judul:`${t.nama} dalam Ekosistem ChefGenie`}),w.jsx(mt,{d:t}),w.jsx(ot,{d:t,judul:t.ajakan[0],teks:t.ajakan[1]})]}),w.jsx(st,{d:t})]})},{slug:Tt}));
